@@ -59,6 +59,31 @@ select {
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 20px;
 }
+/* Individual country card */
+.country-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Country flag images */
+.country-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Country card text */
+.country-card h3,
+.country-card p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
 
 /* Footer */
 footer {
