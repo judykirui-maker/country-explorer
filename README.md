@@ -44,7 +44,19 @@ Shows an error message if countries cannot be loaded.
 - How to work with JSON data.
 - How to display information dynamically using DOM manipulation.
 - How to search for countries and filter them by region.
-- How to display loading messages and handle errors.
+- How to display loading messages and handle errors.## Setup Instructions
+
+## Setup Instructions
+
+1. Clone or download this repository from GitHub.
+2. Open the project folder in Visual Studio Code.
+3. Inside the `src` folder, make a copy of `config.example.js`.
+4. Rename the copied file to `config.js`.
+5. Open `config.js` and replace the placeholder with your own REST Countries API key.
+6. Make sure your API key settings allow the hostname `127.0.0.1` when running the project locally.
+7. Save the file.
+
+
 
 ## How to Run the Project
 
@@ -55,4 +67,4 @@ Shows an error message if countries cannot be loaded.
 
 ## Screenshot
 
-![Country Explorer Screenshot](./screenshots/country-explorer.png.jpeg)
+![Country Explorer Screenshot](./screenshots/country-explorer.jpeg.png)
