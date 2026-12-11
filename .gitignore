@@ -1,0 +1,3 @@
+# Private configuration
+src/config.js
+.env
