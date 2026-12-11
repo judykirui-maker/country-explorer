@@ -6,7 +6,7 @@ const loading = document.getElementById("loading");
 const error = document.getElementById("error");
 
 // 2. API details
-const API_KEY =  "YOUR_API_KEY_HERE";
+
 const API_URL = "https://api.restcountries.com/countries/v5?limit=100&response_fields=names.common,codes.alpha_2,flag.url_png,region,capitals,population";
 // 3. Store countries
 let allCountries = [];
