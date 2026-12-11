@@ -18,10 +18,10 @@ async function fetchCountries() {
 
         // Send request to the API
         const response = await fetch(API_URL, {
-            headers: {
-                Authorization: `Bearer ${API_KEY}`
-            }
-        });
+           headers: {
+    Authorization: `Bearer ${API_KEY}`
+}
+});
 
         // Check if request was successful
         if (!response.ok) {
@@ -30,8 +30,7 @@ async function fetchCountries() {
 
         // Convert response into JSON
         const result = await response.json();
-        console.log(result.data.meta);
-        console.log(result.data.objects[0]);
+       
 
       // Get the first 100 countries
 allCountries = result.data.objects;
@@ -96,8 +95,7 @@ function displayCountries(countries) {
         card.classList.add("country-card");
 
         // Display flag
-        console.log(country);
-        console.log(country.flag);
+        
         const flag = document.createElement("img");
         flag.src = `https://flags.restcountries.com/v5/w320/${country.codes.alpha_2.toLowerCase()}.png`;
         flag.alt = `Flag of ${country.names.common}`;
@@ -132,24 +130,30 @@ function displayCountries(countries) {
     });
    } 
    
-   // Search for a country
-searchInput.addEventListener("input", function () {
+  // Filter countries by search term and region
+function filterCountries() {
     const searchTerm = searchInput.value.toLowerCase().trim();
-
-    const filteredCountries = allCountries.filter(country =>
-        country.names.common.toLowerCase().includes(searchTerm)
-    );
-
-    displayCountries(filteredCountries);
-});
-// Filter countries by region
-regionFilter.addEventListener("change", function () {
     const selectedRegion = regionFilter.value;
 
-    const filteredCountries = allCountries.filter(country =>
-        selectedRegion === "" || country.region === selectedRegion
-    );
+    const filteredCountries = allCountries.filter(country => {
+        const matchesSearch = country.names.common
+            .toLowerCase()
+            .includes(searchTerm);
+
+        const matchesRegion =
+            selectedRegion === "" || country.region === selectedRegion;
+
+        return matchesSearch && matchesRegion;
+    });
 
     displayCountries(filteredCountries);
-});
-   fetchCountries();
+}
+
+// Search for a country
+searchInput.addEventListener("input", filterCountries);
+
+// Filter countries by region
+regionFilter.addEventListener("change", filterCountries);
+
+// Load countries when the page opens
+fetchCountries();
