@@ -91,8 +91,9 @@ function displayCountries(countries) {
     countries.forEach(country => {
 
         // Create a card
-        const card = document.createElement("div");
-        card.classList.add("country-card");
+       const card = document.createElement("a");
+card.classList.add("country-card");
+card.href = `#/country/${country.codes.alpha_2.toLowerCase()}`;
 
         // Display flag
 
