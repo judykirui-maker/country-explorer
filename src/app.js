@@ -1,3 +1,5 @@
+import { startRouter } from "./router.js";
+
 // 1. Select HTML elements
 const countriesContainer = document.getElementById("countryContainer");
 const searchInput = document.getElementById("searchInput");
@@ -10,6 +12,7 @@ const error = document.getElementById("error");
 const API_URL = "https://api.restcountries.com/countries/v5?limit=100&response_fields=names.common,codes.alpha_2,flag.url_png,region,capitals,population";
 // 3. Store countries
 let allCountries = [];
+let countriesLoaded = false;
 async function fetchCountries() {
     try {
         // Show loading message
@@ -62,6 +65,7 @@ async function fetchCountries() {
 
         // Display all countries
         displayCountries(allCountries);
+        countriesLoaded = true;
 
         // Hide loading message
         loading.textContent = "";
@@ -163,6 +167,28 @@ searchInput.addEventListener("input", filterCountries);
 
 // Filter countries by region
 regionFilter.addEventListener("change", filterCountries);
+function showCountryList() {
+    if (!countriesLoaded) {
+        fetchCountries();
+    } else {
+        filterCountries();
+    }
+}
 
+function handleRoute(route) {
+    if (route.page === "list") {
+        showCountryList();
+    } else if (route.page === "country") {
+        console.log("Country details:", route.code);
+    } else {
+        countriesContainer.innerHTML = `
+            <h2>Page Not Found</h2>
+            <p>Sorry, the page you are looking for does not exist.</p>
+            <a href="#/">Back to all countries</a>
+        `;
+    }
+}
+
+startRouter(handleRoute);
 // Load countries when the page opens
 fetchCountries();
