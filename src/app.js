@@ -18,10 +18,10 @@ async function fetchCountries() {
 
         // Send request to the API
         const response = await fetch(API_URL, {
-           headers: {
-    Authorization: `Bearer ${API_KEY}`
-}
-});
+            headers: {
+                Authorization: `Bearer ${API_KEY}`
+            }
+        });
 
         // Check if request was successful
         if (!response.ok) {
@@ -30,38 +30,38 @@ async function fetchCountries() {
 
         // Convert response into JSON
         const result = await response.json();
-       
 
-      // Get the first 100 countries
-allCountries = result.data.objects;
 
-// Get the total number of countries
-const totalCountries = result.data.meta.total;
+        // Get the first 100 countries
+        allCountries = result.data.objects;
 
-// Load the remaining countries
-for (let offset = 100; offset < totalCountries; offset += 100) {
-    const pageURL = API_URL.replace(
-        "limit=100",
-        `limit=100&offset=${offset}`
-    );
+        // Get the total number of countries
+        const totalCountries = result.data.meta.total;
 
-    const pageResponse = await fetch(pageURL, {
-        headers: {
-            Authorization: `Bearer ${API_KEY}`
+        // Load the remaining countries
+        for (let offset = 100; offset < totalCountries; offset += 100) {
+            const pageURL = API_URL.replace(
+                "limit=100",
+                `limit=100&offset=${offset}`
+            );
+
+            const pageResponse = await fetch(pageURL, {
+                headers: {
+                    Authorization: `Bearer ${API_KEY}`
+                }
+            });
+
+            if (!pageResponse.ok) {
+                throw new Error("Failed to fetch more countries");
+            }
+
+            const pageResult = await pageResponse.json();
+
+            allCountries = allCountries.concat(pageResult.data.objects);
         }
-    });
 
-    if (!pageResponse.ok) {
-        throw new Error("Failed to fetch more countries");
-    }
-
-    const pageResult = await pageResponse.json();
-
-    allCountries = allCountries.concat(pageResult.data.objects);
-}
-
-// Display all countries
-displayCountries(allCountries);
+        // Display all countries
+        displayCountries(allCountries);
 
         // Hide loading message
         loading.textContent = "";
@@ -95,10 +95,18 @@ function displayCountries(countries) {
         card.classList.add("country-card");
 
         // Display flag
-        
-        const flag = document.createElement("img");
-        flag.src = `https://flags.restcountries.com/v5/w320/${country.codes.alpha_2.toLowerCase()}.png`;
-        flag.alt = `Flag of ${country.names.common}`;
+
+       let flag;
+
+if (country.flag?.url_png) {
+    flag = document.createElement("img");
+    flag.src = country.flag.url_png;
+    flag.alt = `Flag of ${country.names.common}`;
+} else {
+    flag = document.createElement("div");
+    flag.classList.add("flag-placeholder");
+    flag.textContent = "Flag not available";
+}
 
         // Display country name
         const name = document.createElement("h3");
@@ -128,9 +136,9 @@ function displayCountries(countries) {
         // Add card to the page
         countriesContainer.appendChild(card);
     });
-   } 
-   
-  // Filter countries by search term and region
+}
+
+// Filter countries by search term and region
 function filterCountries() {
     const searchTerm = searchInput.value.toLowerCase().trim();
     const selectedRegion = regionFilter.value;
