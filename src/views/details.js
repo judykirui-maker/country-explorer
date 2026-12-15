@@ -37,7 +37,9 @@ export async function showCountryDetails(code, container, loading, error) {
             <p>Capital: ${country.capitals?.[0]?.name || "N/A"}</p>
             <p>Region: ${country.region || "N/A"}</p>
             <p>Subregion: ${country.subregion || "N/A"}</p>
-        `;
+            <p>Population: ${country.population?.toLocaleString() || "N/A"}</p>
+            <p>Area: ${country.area?.kilometers?.toLocaleString() || "N/A"} km²</p>
+            `;
 
     } catch (err) {
         error.textContent =
