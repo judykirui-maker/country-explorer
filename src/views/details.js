@@ -42,6 +42,11 @@ export async function showCountryDetails(code, container, loading, error) {
             <p>Languages: ${
              country.languages?.map(language => language.name).join(", ") || "N/A"
              }</p>
+             <p>Currencies: ${
+             country.currencies?.map(
+             currency => `${currency.name} (${currency.symbol || "No symbol"})`
+             ).join(", ") || "N/A"
+             }</p>
             `;
 
     } catch (err) {
