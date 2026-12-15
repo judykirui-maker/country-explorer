@@ -25,6 +25,13 @@ export async function showCountryDetails(code, container, loading, error) {
        // Display the country's name
 container.innerHTML = `
     <h2>${country.names.common}</h2>
+
+    <img
+        src="${country.flag.url_svg || country.flag.url_png}"
+        alt="${country.flag.description || `Flag of ${country.names.common}`}"
+        width="200"
+    >
+
     <p>Official name: ${country.names.official}</p>
 `;
 
