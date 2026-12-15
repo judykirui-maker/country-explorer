@@ -47,6 +47,7 @@ export async function showCountryDetails(code, container, loading, error) {
              currency => `${currency.name} (${currency.symbol || "No symbol"})`
              ).join(", ") || "N/A"
              }</p>
+             <p>Time zones: ${country.timezones?.join(", ") || "N/A"}</p>
             `;
 
     } catch (err) {
