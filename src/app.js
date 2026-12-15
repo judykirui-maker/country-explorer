@@ -1,5 +1,6 @@
 import { startRouter } from "./router.js";
 import { apiGet } from "./api.js";
+import { showCountryDetails } from "./views/details.js";
 
 // 1. Select HTML elements
 const countriesContainer = document.getElementById("countryContainer");
@@ -148,9 +149,15 @@ function showCountryList() {
 function handleRoute(route) {
     if (route.page === "list") {
         showCountryList();
-    } else if (route.page === "country") {
-        console.log("Country details:", route.code);
-    } else {
+    ;} else if (route.page === "country") {
+    showCountryDetails(
+        route.code,
+        countriesContainer,
+        loading,
+        error
+    );
+}
+     else {
         countriesContainer.innerHTML = `
             <h2>Page Not Found</h2>
             <p>Sorry, the page you are looking for does not exist.</p>

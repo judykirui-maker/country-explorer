@@ -22,7 +22,11 @@ export async function showCountryDetails(code, container, loading, error) {
 
         const country = countries[0];
 
-        // We'll display the country information here next.
+       // Display the country's name
+container.innerHTML = `
+    <h2>${country.names.common}</h2>
+    <p>Official name: ${country.names.official}</p>
+`;
 
     } catch (err) {
         error.textContent =
