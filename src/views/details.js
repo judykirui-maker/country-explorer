@@ -39,6 +39,9 @@ export async function showCountryDetails(code, container, loading, error) {
             <p>Subregion: ${country.subregion || "N/A"}</p>
             <p>Population: ${country.population?.toLocaleString() || "N/A"}</p>
             <p>Area: ${country.area?.kilometers?.toLocaleString() || "N/A"} km²</p>
+            <p>Languages: ${
+             country.languages?.map(language => language.name).join(", ") || "N/A"
+             }</p>
             `;
 
     } catch (err) {
