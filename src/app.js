@@ -1,4 +1,5 @@
 import { startRouter } from "./router.js";
+import { apiGet } from "./api.js";
 
 // 1. Select HTML elements
 const countriesContainer = document.getElementById("countryContainer");
@@ -15,59 +16,28 @@ let allCountries = [];
 let countriesLoaded = false;
 async function fetchCountries() {
     try {
-        // Show loading message
         loading.textContent = "Loading countries...";
         error.textContent = "";
 
-        // Send request to the API
-        const response = await fetch(API_URL, {
-            headers: {
-                Authorization: `Bearer ${API_KEY}`
-            }
-        });
+        // Load countries in batches of 100
+        allCountries = [];
 
-        // Check if request was successful
-        if (!response.ok) {
-            throw new Error("Failed to fetch countries");
-        }
-
-        // Convert response into JSON
-        const result = await response.json();
-
-
-        // Get the first 100 countries
-        allCountries = result.data.objects;
-
-        // Get the total number of countries
-        const totalCountries = result.data.meta.total;
-
-        // Load the remaining countries
-        for (let offset = 100; offset < totalCountries; offset += 100) {
-            const pageURL = API_URL.replace(
-                "limit=100",
-                `limit=100&offset=${offset}`
+        for (let offset = 0; ; offset += 100) {
+            const countries = await apiGet(
+                `?limit=100&offset=${offset}&response_fields=names.common,codes.alpha_2,codes.alpha_3,flag.url_png,region,capitals,population`
             );
 
-            const pageResponse = await fetch(pageURL, {
-                headers: {
-                    Authorization: `Bearer ${API_KEY}`
-                }
-            });
+            allCountries = allCountries.concat(countries);
 
-            if (!pageResponse.ok) {
-                throw new Error("Failed to fetch more countries");
+            if (countries.length < 100) {
+                break;
             }
-
-            const pageResult = await pageResponse.json();
-
-            allCountries = allCountries.concat(pageResult.data.objects);
         }
 
         // Display all countries
         displayCountries(allCountries);
         countriesLoaded = true;
 
-        // Hide loading message
         loading.textContent = "";
 
     } catch (err) {
@@ -190,5 +160,3 @@ function handleRoute(route) {
 }
 
 startRouter(handleRoute);
-// Load countries when the page opens
-fetchCountries();

@@ -1,0 +1,37 @@
+import { apiGet } from "../api.js";
+
+// Display the details of one country
+export async function showCountryDetails(code, container, loading, error) {
+    // Clear the previous content
+    container.innerHTML = "";
+    error.textContent = "";
+
+    // Show loading message
+    loading.textContent = "Loading country details...";
+
+    try {
+        // Request the country using its 2-letter code
+        const countries = await apiGet(
+            `codes.alpha_2/${code.toUpperCase()}?response_fields=names,codes,flag,capitals,region,subregion,population,area,languages,currencies,borders,timezones`
+        );
+
+        // Check whether the country exists
+        if (!countries || countries.length === 0) {
+            throw new Error("Country not found");
+        }
+
+        const country = countries[0];
+
+        // We'll display the country information here next.
+
+    } catch (err) {
+        error.textContent =
+            err.message === "Country not found"
+                ? "Country not found."
+                : "Unable to load country details. Please check your internet connection.";
+
+        console.error("Error fetching country details:", err);
+    } finally {
+        loading.textContent = "";
+    }
+}
