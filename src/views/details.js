@@ -2,6 +2,7 @@ import { apiGet } from "../api.js";
 
 // Display the details of one country
 export async function showCountryDetails(code, container, loading, error) {
+
     // Clear the previous content
     container.innerHTML = "";
     error.textContent = "";
@@ -22,18 +23,21 @@ export async function showCountryDetails(code, container, loading, error) {
 
         const country = countries[0];
 
-       // Display the country's name
-container.innerHTML = `
-    <h2>${country.names.common}</h2>
+        // Display the country's information
+        container.innerHTML = `
+            <h2>${country.names.common}</h2>
 
-    <img
-        src="${country.flag.url_svg || country.flag.url_png}"
-        alt="${country.flag.description || `Flag of ${country.names.common}`}"
-        width="200"
-    >
+            <img
+                src="${country.flag?.url_svg || country.flag?.url_png || ""}"
+                alt="${country.flag?.description || `Flag of ${country.names.common}`}"
+                width="200"
+            >
 
-    <p>Official name: ${country.names.official}</p>
-`;
+            <p>Official name: ${country.names.official}</p>
+            <p>Capital: ${country.capitals?.[0]?.name || "N/A"}</p>
+            <p>Region: ${country.region || "N/A"}</p>
+            <p>Subregion: ${country.subregion || "N/A"}</p>
+        `;
 
     } catch (err) {
         error.textContent =
@@ -42,6 +46,7 @@ container.innerHTML = `
                 : "Unable to load country details. Please check your internet connection.";
 
         console.error("Error fetching country details:", err);
+
     } finally {
         loading.textContent = "";
     }
