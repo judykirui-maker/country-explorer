@@ -2,6 +2,13 @@ import { apiGet } from "../api.js";
 
 // Display the details of one country
  export async function showCountryDetails(code, container, loading, error, allCountries) {
+const currentParams = new URLSearchParams(
+        window.location.hash.split("?")[1] || ""
+    );
+
+    const backLink = currentParams.toString()
+        ? `#/?${currentParams.toString()}`
+        : "#/";
 
     // Clear the previous content
     container.innerHTML = "";
@@ -108,7 +115,7 @@ container.innerHTML = `
             </div>
         </div>
 
-        <a class="back-button" href="#/">← Back to all countries</a>
+       <a class="back-button" href="${backLink}">← Back to all countries</a>
 
     </div>
 `;

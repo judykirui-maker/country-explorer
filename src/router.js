@@ -1,11 +1,20 @@
 // Read the current route from the URL
 export function getRoute() {
     const hash = window.location.hash || "#/";
-    const path = hash.slice(1).split("?")[0];
+    const [path, queryString = ""] = hash.slice(1).split("?");
+
+    // Read search and region parameters
+    const params = new URLSearchParams(queryString);
+    const query = params.get("q") || "";
+    const region = params.get("region") || "";
 
     // Display the country list
     if (path === "/") {
-        return { page: "list" };
+        return {
+            page: "list",
+            query,
+            region
+        };
     }
 
     // Display an individual country
@@ -14,7 +23,9 @@ export function getRoute() {
     if (countryMatch) {
         return {
             page: "country",
-            code: countryMatch[1].toLowerCase()
+            code: countryMatch[1].toLowerCase(),
+            query,
+            region
         };
     }
 
