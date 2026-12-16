@@ -145,22 +145,26 @@ function showCountryList() {
         filterCountries();
     }
 }
-
-function handleRoute(route) {
+async function handleRoute(route) {
     if (route.page === "list") {
         showCountryList();
-    ;} else if (route.page === "country") {
+
+    } else if (route.page === "country") {
+    if (!countriesLoaded) {
+        await fetchCountries();
+    }
+
     showCountryDetails(
-        route.code,
-        countriesContainer,
-        loading,
-        error
-    );
-}
-     else {
+            route.code,
+            countriesContainer,
+            loading,
+            error,
+            allCountries
+        );
+
+    } else {
         countriesContainer.innerHTML = `
             <h2>Page Not Found</h2>
-            <p>Sorry, the page you are looking for does not exist.</p>
             <a href="#/">Back to all countries</a>
         `;
     }
