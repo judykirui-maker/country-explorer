@@ -2,32 +2,53 @@
 
 Country Explorer is a web application that retrieves live country information from the REST Countries V5 API.
 
-It allows users to explore countries and view their flags, names, capitals, regions, and populations.
+It allows users to explore countries, view detailed country information, search by country name, and filter countries by region.
 
-Users can also search for countries by name and filter countries by region.
+Users can also open individual country pages, explore neighbouring countries through border links, and navigate between pages using browser Back and Forward buttons.
 
 ## How to Use the Website
 
 1. Open the Country Explorer website in your browser.
-2. Browse the country cards to view information about different countries.
+2. Browse the country cards to view country information.
 3. Use the search box to find a country by typing its name.
 4. Use the region dropdown to filter countries by region, such as Africa, Asia, Europe, or the Americas.
-5. To view all countries again, clear the search box and select All Regions from the dropdown.
+5. Click a country card to view more detailed information.
+6. Explore neighbouring countries using the border country links.
+7. Use the Back to all countries link to return to the country list.
 
 ## Features
 
-- Displays country flags and information.
+- Displays country flags, names, capitals, regions, and populations.
 - Searches for countries by name.
 - Filters countries by region.
-- Displays loading messages while retrieving information.
-- Shows an error message if countries cannot be loaded.
+- Displays detailed information about individual countries.
+- Shows languages, currencies, time zones, and border countries.
+- Allows navigation between neighbouring countries.
+- Preserves search and region filters in the URL.
+- Supports browser Back and Forward navigation.
+- Handles invalid country and page routes.
+- Displays loading messages and friendly error messages.
 
 ## Technologies Used
 
 - HTML – for the structure of the webpage.
 - CSS – for styling and layout.
-- JavaScript – for fetching and displaying country information.
+- JavaScript (ES Modules) – for application logic and dynamic content.
 - REST Countries V5 API – for retrieving country data.
+- Git and GitHub – for version control and project hosting.
+
+## Project Structure
+
+- `index.html` – main HTML page.
+- `styles.css` – application styling.
+- `src/app.js` – main application logic.
+- `src/api.js` – handles API requests.
+- `src/router.js` – handles page navigation and URL routes.
+- `src/views/list.js` – displays the country list.
+- `src/views/details.js` – displays individual country details.
+- `src/config.js` – stores the API configuration.
+- `src/config.example.js` – example API configuration.
+- `screenshots/` – contains the project screenshot.
 
 ## What I Learned
 
@@ -35,8 +56,12 @@ Users can also search for countries by name and filter countries by region.
 - How to use async/await and try/catch to handle API requests.
 - How to work with JSON data.
 - How to display information dynamically using DOM manipulation.
-- How to search for countries and filter them by region.
-- How to display loading messages and handle errors.
+- How to organise JavaScript code using ES modules.
+- How to implement hash-based routing.
+- How to use URL parameters to preserve search and filter selections.
+- How to handle browser Back and Forward navigation.
+- How to display detailed country information and navigate between bordering countries.
+- How to handle loading states, errors, and invalid routes.
 
 ## Setup Instructions
 
